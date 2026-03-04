@@ -1,0 +1,38 @@
+package com.jaanu.skill5.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.jaanu.skill5.entity.*;
+import com.jaanu.skill5.repository.*;
+
+@RestController
+@RequestMapping("/departments")
+public class DepartmentController {
+
+    @Autowired
+    private DepartmentRepository deptRepo;
+
+    @Autowired
+    private EmployeeRepository empRepo;
+
+    @PostMapping
+    public Department addDepartment(
+            @RequestBody Department dept) {
+        return deptRepo.save(dept);
+    }
+
+    @PostMapping("/{deptId}/employees")
+    public Employee addEmployee(
+            @PathVariable Long deptId,
+            @RequestBody Employee emp) {
+
+        Department dept = deptRepo.findById(deptId).orElse(null);
+        emp.setDepartment(dept);
+        return empRepo.save(emp);
+    }
+
+    @GetMapping
+    public java.util.List<Department> getAll() {
+        return deptRepo.findAll();
+    }
+}
